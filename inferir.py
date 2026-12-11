@@ -1,28 +1,21 @@
 """
-CÓDIGO DE INFERENCIA.
-
-Uso (requiere haber ejecutado antes entrenar.py):
-    python inferir.py
-
-Pasos:
-    1. Cargar las muestras de w y el preprocesador guardados.
-    2. Preparar el conjunto de validación con la MISMA transformación.
-    3. Predecir: p(y=1|x') ≈ (1/M) sum_k sigmoide(w_k^T x').
-    4. Evaluar (matriz de confusión, accuracy, precisión, recall, F1).
-    5. Influencia de cada característica (media e intervalo creíble de w_j).
-    6. Incertidumbre: histogramas de la posterior y de p_k.
+Código de INFERENCIA: carga las muestras, predice, evalúa y mide la incertidumbre.
+Uso: python inferir.py  (después de entrenar.py)
 """
 
 import numpy as np
 
 import config
-from src.datos import Preprocesador
-from src.modelo import RegresionLogisticaBayesiana, crear_prior
+from src.preprocesador import Preprocesador
+from src.priors import crear_prior
+from src.regresion_logistica_bayesiana import RegresionLogisticaBayesiana
 from src import evaluacion, graficas
 
 
 def main() -> None:
-    """Ejecuta la inferencia y evaluación con los artefactos de entrenar.py."""
+    """
+    Ejecuta la inferencia y la evaluación con los resultados de entrenar.py.
+    """
     config.DIR_FIGURAS.mkdir(parents=True, exist_ok=True)
 
     # 1. Cargar artefactos ---------------------------------------------------

@@ -1,9 +1,6 @@
 """
-Configuración central de la práctica.
-
-TODOS los hiperparámetros y rutas están aquí. Si en la modificación del
-examen piden cambiar un valor (sigma del prior, ancho de la propuesta,
-umbral, nº de iteraciones...), normalmente basta con tocar este fichero.
+Hiperparámetros y rutas de la práctica.
+Para cambiar un valor en la modificación, normalmente basta con tocar este fichero.
 """
 
 from pathlib import Path
@@ -42,7 +39,7 @@ LIMITE_PRIOR_UNIFORME = 10.0  # soporte [-L, L]^D del prior Uniforme
 N_ITERACIONES = 20_000        # iteraciones totales de la cadena
 BURN_IN = 5_000               # iteraciones iniciales descartadas
 THINNING = 1                  # quedarse con 1 de cada k muestras (1 = todas)
-ANCHO_PROPUESTA = 0.05        # sigma de la propuesta q(w'|w) = N(w, sigma^2 I)
+ANCHO_PROPUESTA = 0.1         # sigma de la propuesta q(w'|w) = N(w, sigma^2 I)
 
 # ---------------------------------------------------------------------------
 # Inferencia

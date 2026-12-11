@@ -1,29 +1,22 @@
 """
-CÓDIGO DE APRENDIZAJE.
-
-Uso:
-    python entrenar.py
-
-Pasos:
-    1. Cargar y dividir los datos (train / validación).
-    2. Ajustar el preprocesador SOLO con train y transformar.
-    3. Construir el modelo (prior + verosimilitud).
-    4. Muestrear la posterior de w con Metropolis-Hastings.
-    5. Guardar muestras, preprocesador e índices de validación.
-    6. Generar figuras de diagnóstico (trazas, autocorrelación).
+Código de APRENDIZAJE: preprocesa, muestrea w con MH y guarda los resultados.
+Uso: python entrenar.py
 """
 
 import numpy as np
 
 import config
-from src.datos import Preprocesador
-from src.modelo import RegresionLogisticaBayesiana, crear_prior
-from src.muestreador import MetropolisHastings
+from src.preprocesador import Preprocesador
+from src.priors import crear_prior
+from src.regresion_logistica_bayesiana import RegresionLogisticaBayesiana
+from src.metropolis_hastings import MetropolisHastings
 from src import graficas
 
 
 def main() -> None:
-    """Ejecuta el entrenamiento completo con los parámetros de config.py."""
+    """
+    Ejecuta el entrenamiento completo con los parámetros de config.py.
+    """
     config.DIR_FIGURAS.mkdir(parents=True, exist_ok=True)
 
     # 1. Datos ---------------------------------------------------------------

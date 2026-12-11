@@ -13,12 +13,14 @@ Python 3.12 · NumPy · SciPy · Pandas · Matplotlib (sin sklearn).
 ├── entrenar.py          # código de APRENDIZAJE (genera las muestras de w)
 ├── inferir.py           # código de INFERENCIA (predicción, métricas, incertidumbre)
 ├── src/
-│   ├── datos.py         # Preprocesador: carga, split estratificado, estandarización
-│   ├── modelo.py        # PriorNormal, PriorUniforme, RegresionLogisticaBayesiana
-│   ├── muestreador.py   # MetropolisHastings (genérico, recibe cualquier log-objetivo)
-│   ├── evaluacion.py    # métricas a mano y resumen de la posterior
-│   └── graficas.py      # trazas, autocorrelación, posteriores, incertidumbre
+│   ├── preprocesador.py                  # Preprocesador: carga, split estratificado, estandarización
+│   ├── priors.py                         # PriorNormal, PriorUniforme, crear_prior
+│   ├── regresion_logistica_bayesiana.py  # RegresionLogisticaBayesiana: verosimilitud, posterior, predicción
+│   ├── metropolis_hastings.py            # MetropolisHastings (genérico, recibe cualquier log-objetivo)
+│   ├── evaluacion.py                     # métricas a mano y resumen de la posterior
+│   └── graficas.py                       # trazas, autocorrelación, posteriores, incertidumbre
 ├── data/                # fallo_cardiaco.csv (aula virtual)
+├── eda.ipynb            # exploración y comprobaciones (no se entrega)
 ├── resultados/          # muestras .npy, preprocesador .npz, figuras/
 └── memoria/             # PDF de la entrega
 ```
@@ -48,7 +50,7 @@ python inferir.py
 | Si piden...                         | Fichero / sitio                                  |
 |-------------------------------------|--------------------------------------------------|
 | Cambiar sigma, ancho, umbral, iters | `config.py`                                      |
-| Otro prior (p. ej. Laplace)         | nueva clase en `src/modelo.py` + `crear_prior`   |
-| Otra propuesta / variante de MH     | `MetropolisHastings._proponer` / `_aceptar`      |
-| Quitar o añadir una característica  | `config.py` + `Preprocesador.cargar`             |
+| Otro prior (p. ej. Laplace)         | nueva clase en `src/priors.py` + `crear_prior`   |
+| Otra propuesta / variante de MH     | `src/metropolis_hastings.py`: `_proponer` / `_aceptar` |
+| Quitar o añadir una característica  | `config.py` + `src/preprocesador.py`: `cargar`   |
 | Otra métrica                        | `src/evaluacion.py`                              |
